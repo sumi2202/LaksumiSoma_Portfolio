@@ -12,18 +12,46 @@ function imageSrc(url) {
   return id ? `https://lh3.googleusercontent.com/d/${id}` : url;
 }
 
-function VideoPlayer({ src }) {
+function DriveVideoThumbnail({ driveId, title }) {
+  const [thumbFailed, setThumbFailed] = useState(false);
+  const viewUrl = `https://drive.google.com/file/d/${driveId}/view`;
+  const thumbUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w800`;
+
+  return (
+    <a
+      href={viewUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="project-video project-video-link"
+      aria-label={`Watch ${title} demo video (opens in a new tab)`}
+    >
+      {!thumbFailed ? (
+        <img
+          src={thumbUrl}
+          alt={`${title} demo video thumbnail`}
+          loading="lazy"
+          decoding="async"
+          className="project-video-thumb"
+          onError={() => setThumbFailed(true)}
+        />
+      ) : (
+        <span className="project-video-fallback">Watch demo video</span>
+      )}
+      <span className="project-video-overlay" aria-hidden="true">
+        <span className="project-video-play">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+          </svg>
+        </span>
+      </span>
+    </a>
+  );
+}
+
+function VideoPlayer({ src, title }) {
   const driveId = getDriveId(src);
   if (driveId) {
-    return (
-      <iframe
-        src={`https://drive.google.com/file/d/${driveId}/preview`}
-        title="Project demo"
-        allow="autoplay"
-        allowFullScreen
-        className="project-video"
-      />
-    );
+    return <DriveVideoThumbnail driveId={driveId} title={title} />;
   }
 
   const yt = src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
@@ -66,7 +94,9 @@ function Projects() {
       <div id="project-container">
         {projects.map((project) => (
           <article key={project._id} className="project-card">
-            {project.video && <VideoPlayer src={project.video} />}
+            {project.video && (
+              <VideoPlayer src={project.video} title={project.title} />
+            )}
 
             {project.images?.length > 0 && (
               <div className="project-images">
@@ -80,6 +110,7 @@ function Projects() {
               {project.badge && <span className="project-badge">★ {project.badge}</span>}
               <h3>{project.title}</h3>
               <p>{project.description}</p>
+              {project.role && <p className="project-role">{project.role}</p>}
 
               <div className="stack">
                 {project.stack.map((tech) => (
@@ -87,14 +118,26 @@ function Projects() {
                 ))}
               </div>
 
-              <a
-                className="project-link"
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                View on GitHub →
-              </a>
+              <div className="project-actions">
+                {project.liveUrl && (
+                  <a
+                    className="project-link project-link-primary"
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Live Demo →
+                  </a>
+                )}
+                <a
+                  className="project-link"
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View on GitHub →
+                </a>
+              </div>
             </div>
           </article>
         ))}

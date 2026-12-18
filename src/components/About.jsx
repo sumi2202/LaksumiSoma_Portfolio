@@ -1,16 +1,21 @@
 function About() {
-    return(
-        <section id="about">
-            <container id="about-container">
-                <h2>About Me</h2>
-                <p>I’m Laksumi, and I love building things that actually work, and making them feel a little more human along the way. I’m happiest when I’m turning a messy, tedious problem into something simple, and I like to bring a little creativity to the process.
-
-                    I enjoy working across security, AI/ML, and full-stack development because the best ideas tend to show up where they overlap. I learn fast, I care about the details, and I’m not afraid to try an unusual approach if it makes the result better. I’m looking for a team where I can keep growing, work on problems that matter, and build things I’m proud of with people who feel the same way.
-                </p>
-            </container>
-
-        </section>
-    );
+  return (
+    <section id="about">
+      <div id="about-container">
+        <h2>About Me</h2>
+        <p>
+          I&apos;m a full-stack developer at Career Advance, where I build
+          AI-powered hiring tools with React, TypeScript and Node.js. I have a
+          B.Eng. in Software Engineering from Ontario Tech, and I&apos;m now
+          taking Seneca&apos;s postgraduate certificate in AI to go deeper into
+          machine learning. I like taking messy, tedious problems and turning
+          them into software that&apos;s simple to use. I&apos;m looking for a
+          full-stack or AI/ML engineering role where I can keep shipping things
+          people actually use.
+        </p>
+      </div>
+    </section>
+  );
 }
 
 export default About;

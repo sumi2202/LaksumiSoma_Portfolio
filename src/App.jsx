@@ -4,6 +4,7 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import Navbar from './components/Navbar'
 import About from './components/About'
+import Experience from './components/Experience'
 import Header from './components/Header'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
@@ -17,6 +18,7 @@ function App() {
       <Navbar />
       <Header />
       <About />
+      <Experience />
       <Projects />
       <Skills />
       <Education />

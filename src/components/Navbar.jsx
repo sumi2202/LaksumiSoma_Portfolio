@@ -2,11 +2,15 @@ import { useEffect, useState } from "react";
 
 const navItems = [
   { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
+
+// TODO: Add your resume PDF at public/resume.pdf so this link works.
+const RESUME_URL = "/resume.pdf";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,6 +58,16 @@ function Navbar() {
               <a href={item.href}>{item.label}</a>
             </li>
           ))}
+          <li>
+            <a
+              className="navbar-resume"
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Resume
+            </a>
+          </li>
         </ul>
 
         <button
@@ -97,6 +111,17 @@ function Navbar() {
               </a>
             </li>
           ))}
+          <li className="navbar-accordion-resume-item">
+            <a
+              className="navbar-resume"
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={closeMenu}
+            >
+              Resume
+            </a>
+          </li>
         </ul>
       </div>
     </nav>
