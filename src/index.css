@@ -682,6 +682,14 @@ section[id],
   border: 1px solid rgba(var(--powder-petal-rgb), 0.2);
   border-left: 4px solid var(--amethyst-smoke);
   border-radius: 12px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.education-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--powder-petal-rgb), 0.55);
+  border-left-color: var(--powder-petal);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 24px rgba(var(--amethyst-smoke-rgb), 0.24);
 }
 
 .education-header {
