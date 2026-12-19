@@ -112,7 +112,7 @@ const projectUpdates = [
     label: "Automated Penetration Testing",
     filter: { title: /penetration|pentest/i },
     set: {
-      role: "My role: [I'll fill this in, e.g. which parts I built]",
+      role: "My role: Built the Flask web application, managed the MongoDB database, and integrated the Kali Linux scripts into the web app.",
     },
   },
   {
